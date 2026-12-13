@@ -28,6 +28,26 @@ a{color:inherit}img{display:block;max-width:100%}
 .tarja{position:absolute;left:14px;bottom:14px;display:flex;font:700 14px/1.2 Lexend,sans-serif;box-shadow:0 8px 24px #0004}.tarja b{background:#e3122d;color:#fff;padding:8px 10px}.tarja span{background:var(--amar);color:var(--preto);padding:8px 12px}.tarja i{font-style:normal;font-weight:500;display:block;font-size:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PMMPP2Z8"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+document.addEventListener('click',function(e){
+  var el=e.target.closest('a,[data-cert]');if(!el)return;
+  var h=el.getAttribute('href')||el.getAttribute('data-cert')||'',t=(el.innerText||el.getAttribute('aria-label')||el.getAttribute('title')||'').trim().slice(0,80);
+  var onde=el.closest('header')?'menu':(el.closest('footer')?'rodape':((el.closest('section')||{}).id||'pagina'));
+  var ev=null;
+  if(el.hasAttribute('data-cert'))ev='abriu_premio';
+  else if(/wa\.me|whatsapp/i.test(h))ev='clique_whatsapp';
+  else if(/instagram\.com/i.test(h))ev='clique_instagram';
+  else if(/youtube\.com|youtu\.be/i.test(h))ev='clique_youtube';
+  else if(/^mailto:/i.test(h))ev='clique_email';
+  else if(/\.pdf($|\?)/i.test(h))ev='abriu_documento';
+  else if(h.charAt(0)==='#')ev=(onde==='menu'?'clique_menu':'clique_botao');
+  else if(/^https?:/i.test(h)&&h.indexOf(location.hostname)<0)ev='clique_link_externo';
+  if(ev)gtag('event',ev,{local:onde,texto:t,destino:h.replace(/^mailto:/,'')});
+},true);
+</script>
 </head>
 <body>
 {% assign s = site.data.site %}{% assign total = 0 %}{% for g in s.marcas.segmentos %}{% assign total = total | plus: g.lista.size %}{% endfor %}{% assign dez = total | divided_by: 10 | floor | times: 10 %}
