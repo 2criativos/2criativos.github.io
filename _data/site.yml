@@ -1,0 +1,380 @@
+topo:
+  titulo: A gente não posta
+  destaque: por postar.
+  texto: Somos a [2 Criativos](https://www.instagram.com/_2criativos/), a agência de Sussu Lima e Lucas
+    Rick em Paulo Afonso, na Bahia. Estratégia, conteúdo e cobertura de eventos, com a naturalidade de
+    quem nasceu para comunicar.
+  foto: img/heart.jpg
+  descricao_foto: Lucas Rick e Sussu Lima rindo e fazendo um coração com as mãos
+verbos:
+  lista:
+  - apresenta
+  - comunica
+  - grava
+  - edita
+  - filma
+  - conduz
+  - organiza
+  frase: A gente apresenta, comunica, grava, edita, filma, conduz e organiza. O que entra na sua? Depende
+    do seu projeto.
+numeros:
+- valor: '2021'
+  legenda: o ano em que juntamos nossos clientes e começamos a trabalhar juntos
+- valor: '948'
+  legenda: publicações no perfil @_2criativos
+- valor: +9h
+  legenda: de transmissão ao vivo do 1º Festival Regional de Quadrilhas Juninas
+- valor: '3'
+  legenda: prêmios Destaque do Ano, escolhidos pelo público de Paulo Afonso
+historia:
+  titulo: Quem deu o nome foram nossos clientes
+  paragrafos:
+  - Antes da agência, já existiam dois comunicadores. Lucas atuava com redes sociais e eventos pela Rick
+    Produções, e Sussu vivia o mesmo universo. Em 2021, juntamos nossos clientes e passamos a trabalhar
+    lado a lado, de um jeito mais organizado e administrativo.
+  - 'Clientes e amigos repetiam a mesma frase: vocês são duas pessoas muito criativas. A Sussu fez a ponte,
+    e nasceu a **2 Criativos**. Começamos no conteúdo, viramos agência e fomos além: marketing político,
+    eventos, coberturas ao vivo, consultoria e treinamento para empresas.'
+  nota: 'Todo mundo nota: a gente aparece sempre com roupas no mesmo tom, e nunca combinou nada. É sintonia.'
+  foto: img/hist-dupla.jpg
+  descricao_foto: Sussu Lima apoiada nas costas de Lucas Rick, os dois gargalhando em estúdio
+  linha_do_tempo:
+  - marco: Rick
+    titulo: Rick Produções
+    texto: A Rick Produções abre caminho. O primeiro cliente foi o Maciel Teixeira.
+  - marco: '2021'
+    titulo: Juntos
+    texto: Lucas e Sussu unem as carteiras de clientes e passam a atender juntos.
+  - marco: 2 Criativos
+    titulo: O nome
+    texto: 'O nome nasce do que clientes e amigos diziam sobre a dupla: duas pessoas muito criativas.'
+  - marco: '2023'
+    titulo: POD2
+    texto: Da agência nasce o POD2, nosso videocast sobre arte, cultura e educação.
+  - marco: '2024'
+    titulo: Reconhecimento
+    texto: Moção de Aplausos da Câmara de Paulo Afonso pela transmissão do Festival de Quadrilhas.
+  - marco: Hoje
+    titulo: Estratégia
+    texto: 'Estratégia antes da postagem: pensar, gravar, editar, publicar e acompanhar.'
+dupla:
+  titulo: Um administrador e uma pedagoga na mesma mesa
+  texto: 'Gestão e educação são a base do nosso jeito de comunicar: planejar com método e explicar de
+    um jeito que todo mundo entende.'
+  pessoas:
+  - nome: Sussu Lima
+    instagram: https://www.instagram.com/sussu_lima/
+    foto: img/suzana-busto.jpg
+    descricao_foto: Retrato de Sussu Lima sorrindo, de blusa rosa
+    texto: Pedagoga, diretora executiva do Instituto Mulungu e apresentadora do POD2. No Instagram, [@sussu_lima](https://www.instagram.com/sussu_lima/).
+      Na agência, dá forma à linguagem das marcas e cuida dos cards e peças gráficas, sempre com o olhar
+      de quem educa.
+    tags:
+    - Comunicação
+    - Educação
+    - Apresentação
+    - Criação
+  - nome: Lucas Rick
+    instagram: https://www.instagram.com/soulucasrick/
+    foto: img/lucas-busto.jpg
+    descricao_foto: Retrato de Lucas Rick com camisa colorida e óculos laranja
+    texto: Administrador pela UniRios, especialista em Comunicação Empresarial, mestre de cerimônias e
+      apresentador premiado. No Instagram, [@soulucasrick](https://www.instagram.com/soulucasrick/). Na
+      agência, cuida da estratégia, da produção dos vídeos, do atendimento e da negociação.
+    tags:
+    - Estratégia
+    - Vídeo
+    - Eventos
+    - Cerimonial
+servicos:
+  titulo: Sua empresa não precisa de alguém só para postar. Precisa de alguém que saiba o que postar.
+  texto: A 2 Criativos pensa, grava, edita, publica e acompanha. Você escolhe por onde começar.
+  itens:
+  - titulo: Estratégia e planejamento
+    texto: Diagnóstico, posicionamento e linha editorial antes de qualquer post. A gente define o que
+      dizer, para quem e por quê.
+  - titulo: Produção de conteúdo
+    texto: Roteiro, gravação com celular e edição de vídeos e fotos que mostram a sua marca em ação.
+  - titulo: Gestão de redes
+    texto: Calendário, publicação, constância e acompanhamento de métricas, com relatório do que funcionou.
+  - titulo: Cobertura em tempo real
+    texto: Story maker e transmissões ao vivo de eventos, shows e festas. O nosso diferencial desde o
+      começo.
+  - titulo: Apresentação e cerimonial
+    texto: Condução de eventos, mestre de cerimônias, roteiro de palco, recepção de autoridades e organização.
+  - titulo: Mentoria e capacitação
+    texto: Tem alguém na sua empresa que pode cuidar do conteúdo? Ótimo. A gente treina a sua equipe.
+  - titulo: Comunicação política e institucional
+    texto: Narrativa, discursos, textos e redes para gestões públicas e candidatos, com responsabilidade.
+  - titulo: Eventos sociais
+    texto: Casamentos, aniversários, batizados e chás revelação, registrados com cuidado e muita naturalidade.
+diferencial:
+  frase: A gente ia gravar um conteúdo e, do nada, virava os apresentadores.
+  paragrafos:
+  - Sempre fomos chamados de espontâneos e naturais, e isso conta muito a nosso favor. Onde a gente chega,
+    a gente se comunica, se solta e conduz.
+  - Mais de uma vez chegamos para filmar e percebemos que a condução do evento não estava funcionando.
+    Como a condução afeta direto o resultado do nosso trabalho, Lucas, que é mestre de cerimônias, assumia
+    a coordenação na hora. Foi assim que muitas empresas passaram a nos chamar também para apresentar,
+    organizar, gerenciar e fazer o cerimonial.
+  - '**Todo grande evento começa antes do palco.** E a gente está lá desde o planejamento.'
+  foto: img/duo-danca.jpg
+  descricao_foto: Sussu Lima e Lucas Rick dançando e rindo em estúdio
+pod2:
+  titulo: O videocast que nasceu da agência
+  texto: De 2023 a 2025, o [POD2](https://www.instagram.com/pod2dois/) levou arte, cultura e educação
+    para o estúdio, para a rádio e para a rua, sempre com responsabilidade, sem política partidária e
+    sem besteirol. Até hoje, onde a gente chega, é "Lucas do POD2" e "Sussu do POD2".
+  destaques:
+  - Primeira hora de cada programa ao vivo na Rádio Delmiro FM.
+  - 4ª temporada, "POD2 Cultural", contemplada pela Lei Paulo Gustavo em Paulo Afonso.
+  - Comunicadores oficiais das transmissões do São João e do São Pedro de Paulo Afonso, com entrevista
+    com a Juliette.
+  - Mais de nove horas ao vivo no 1º Festival Regional de Quadrilhas Juninas, reconhecidas com a Moção
+    de Aplausos nº 083/2024.
+  - Apresentação do Next Level e cobertura da Copa Vela, com Mari Fernandes, Jonas Esticado e Natanzinho.
+  - 'Um hub de programas: "Mas Por Outro Lado", "Isto de Ser Mãe", POD2 de Verão e especial de São João.'
+  - Prêmio Destaque do Ano 2023 na categoria Podcast.
+  links:
+  - nome: YouTube
+    url: https://www.youtube.com/@pod2dois
+  - nome: Instagram
+    url: https://www.instagram.com/pod2dois/
+  - nome: Spotify
+    url: https://open.spotify.com/show/0ugB4wcUWeDfekOI2pAhD6
+  fotos:
+  - foto: img/pod-verao.jpg
+    descricao: Sussu e Lucas apresentando o POD2 de Verão, com microfones, à beira do rio
+  - foto: img/pod-saojoao.jpg
+    descricao: Lucas e Sussu de cangaceiros no especial de São João do POD2
+  - foto: img/pod-estudio.jpg
+    descricao: Lucas e Sussu abraçados no estúdio do POD2
+  - foto: img/pod-arco.jpg
+    descricao: Sussu e Lucas abraçados sob o arco rosa do POD2 de Verão, com o rio ao fundo
+premios:
+  titulo: Reconhecidos pelo público
+  texto: Prêmio Destaque do Ano, em Paulo Afonso, pela pesquisa de preferência e simpatia do público.
+    Sempre em 1º lugar.
+  itens:
+  - ano: '2023'
+    texto: POD2, com Lucas Rick e Sussu Lima, categoria Podcast
+    documento: img/premio-podcast-pod2-2023.jpg
+    botao: Ver certificado
+    destaque_roxo: false
+  - ano: '2023'
+    texto: Lucas Rick, Apresentador de Programa
+    documento: img/premio-apresentador-programa-2023.jpg
+    botao: Ver certificado
+    destaque_roxo: false
+  - ano: '2020'
+    texto: Lucas Rick, Apresentador
+    documento: img/premio-apresentador-2020.jpg
+    botao: Ver certificado
+    destaque_roxo: false
+  - ano: '2024'
+    texto: Moção de Aplausos nº 083/2024, Câmara Municipal de Paulo Afonso
+    documento: img/mocao-aplausos-083-2024.jpg
+    botao: Ver moção
+    destaque_roxo: true
+marcas:
+  titulo: marcas confiaram suas histórias à gente
+  texto: Do comércio de bairro à prefeitura, da clínica ao palco. Organizamos por segmento para você se
+    encontrar aqui.
+  segmentos:
+  - nome: Moda, beleza e varejo
+    lista:
+    - Milenium
+    - Rommanel
+    - Ponto Chic
+    - Donna de Mim Maison
+    - Closet da Loira
+    - O Boticário
+    - To Be! Sunglasses
+    - Pé da UOM
+    - Espaço Leve
+    - Casa Bonita
+    - Candeeiro Iluminação
+    - Pedal ON
+    - Garagem do Corredor
+    - Elder Esportes
+    - GR Auto Peças
+    - Energia Gás
+    - Posto Petroc
+    - Via França Volkswagen
+    - Juscelino Coiffeur
+  - nome: Saúde e estética
+    lista:
+    - Ardavit
+    - Dra. Alessandra Rocha
+    - Dra. Caroline Souza
+    - Odonto Smile
+    - Clínica OralFace
+    - Camila Brandão Biomedicina Estética
+    - Napelle Laser
+    - Espaço Fisiofono
+    - Jéssica Fernanda Fisioterapeuta
+    - Ânima Saúde Mental
+    - Espaço Saúde Clínica Integrada
+    - Integrale
+    - Clínica Otto, Dr. Vicente Monteiro
+    - Essential Nutrition
+    - Rede Botopremium
+    - Pássaro de Luz
+  - nome: Gastronomia e lazer
+    lista:
+    - Sertão Food Park
+    - Boteco Sertão
+    - Restaurante Sabor da Casa
+    - Restaurante Bate-Papo
+    - Isla Restaurante
+    - Restaurante o Gato
+    - Seu Getúlio
+    - Santuário
+    - Cervejaria Panka
+    - Panini Pãezinhos Delícia
+    - Costellas
+    - Rancho da Carioca
+    - Catamarã Guará
+    - Riviera Residence Marina
+    - Chácara Rio Sol
+    - Sol Poente
+  - nome: Serviços e finanças
+    lista:
+    - Sicoob Coopere
+    - Jota Financeira
+    - Resgate Cred
+    - BahiaFlex
+    - AS Advocacia
+    - Atel
+    - Paulo Afonso Tem
+    - Avatim
+    - Alison Vieira Consultoria Contábil
+    - Ative 360
+    - Sebrae
+    - Rafa Nunes Fotógrafo
+  - nome: Educação
+    lista:
+    - Colégio Estadual Carlina Barbosa de Deus
+    - Colégio Boa Ideia
+    - Colégio Montessori
+    - UniRios
+    - Grau Técnico
+  - nome: Cultura, música e eventos
+    lista:
+    - Instituto Sertão Cultural
+    - Associação Pinhão Roxo
+    - Rádio Delmiro FM
+    - Produtora Vitrine 4K
+    - Copa Vela
+    - Next Level
+    - FanFest
+    - Ilha Fantasy
+    - Expo Cânions 2021
+    - Loz Kuatros
+    - As Desamadas
+    - Arraiá da Priorizar Seguros
+    - Show Sem Pena, Gustavo Pardal
+    - Michelle Menezes
+    - Marília Santos
+    - Elinho Ventura
+    - Márcio Dhuka
+    - Lu Anderson e Forrozão 6 Cordas
+  - nome: Esporte
+    lista:
+    - Corre2
+    - Corretiago
+    - I Corrida dos Reis
+    - Cicloturismo de Santa Brígida
+  - nome: Poder público
+    lista:
+    - Prefeitura de Paulo Afonso
+    - Prefeitura de Santa Brígida
+    - Prefeitura de Glória
+  - nome: Profissionais
+    lista:
+    - Sabrine Canonici
+    - Dionatas Meirelles
+    - Maciel Teixeira
+    - Tassiana Personal
+    - Fleury Lima
+    - Elton Magalhães
+    - Carlos Henrique
+    - Aline Matos, blogueira
+    - Lara Frazão
+  observacao: 'E ainda: casamentos, aniversários, batizados, chás revelação, shows e cerimoniais, além
+    de assessoria a candidatos em campanhas eleitorais.'
+defende:
+  titulo: O que a gente defende, em números
+  texto: Negócios locais, educação, arte, cultura e comunicação pública com responsabilidade. É disso
+    que a 2 Criativos fala, e é por isso que a gente faz o que faz.
+  dados:
+  - numero: 95%
+    tema: Negócios
+    texto: das empresas ativas do Brasil são pequenos negócios, que respondem por 26,5% do PIB e criaram
+      cerca de 80% dos empregos formais de 2025. É para eles que a comunicação profissional precisa chegar.
+    fonte: 'Fonte: Sebrae, 2026'
+    link: https://agenciasebrae.com.br/dados/pequenos-negocios-somam-24-milhoes-de-empresas-ativas/
+  - numero: 150 mi
+    tema: Comunicação
+    texto: de identidades em redes sociais no Brasil, o equivalente a 70,4% da população. Estar nas redes
+      já não é escolha. Saber o que dizer nelas é o que diferencia.
+    fonte: 'Fonte: DataReportal, Digital 2026 Brazil'
+    link: https://datareportal.com/reports/digital-2026-brazil
+  - numero: 5,9 mi
+    tema: Arte e cultura
+    texto: de pessoas trabalhavam no setor cultural em 2024, 5,8% de todos os ocupados do país, o maior
+      número da série. A maioria trabalha por conta própria e precisa ser vista.
+    fonte: 'Fonte: IBGE, SIIC 2013-2024'
+    link: https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/45489-setor-cultural-ganha-empresas-mas-perde-participacao-na-economia-em-dez-anos.html
+  - numero: 92%
+    tema: Educação
+    texto: das crianças e adolescentes de 9 a 17 anos usam a internet, e 65% já usaram inteligência artificial
+      generativa. Educar para a mídia virou tarefa da escola e de quem comunica.
+    fonte: 'Fonte: Cetic.br, TIC Kids Online Brasil 2025'
+    link: https://www.cetic.br/media/analises/tic_kids_online_brasil_2025_principais_resultados.pdf
+  social:
+    numero: +1 ano
+    titulo: Contrapartida social
+    texto: 'Por mais de um ano, cuidamos da comunicação da [Associação Pinhão Roxo](https://www.instagram.com/pinhaoroxo/),
+      ONG e Ponto de Cultura do bairro Siriema, que atua com ações educativas pelo protagonismo de crianças,
+      jovens e mulheres: vídeos, fotos e cobertura de tudo. Essa é a nossa contrapartida social. E quando
+      pessoas, escolas ou instituições não têm orçamento, a gente dá 50% de desconto e, às vezes, faz
+      de graça. Fora da agência, Sussu dirige o Instituto Mulungu e Lucas forma jovens em mídias digitais
+      no Colégio Carlina, pelo Educa Mais Bahia.'
+galeria:
+  titulo: Do jeito que a gente é
+  fotos:
+  - foto: img/engatinha.jpg
+    descricao: Lucas de quatro no chão com Sussu brincando por cima
+    larga: false
+  - foto: img/duo-sorriso.jpg
+    descricao: Sussu com a mão no ombro de Lucas, os dois sorrindo
+    larga: true
+  - foto: img/lucas-luz.jpg
+    descricao: Lucas gravando com celular e bastão de luz
+    larga: false
+  - foto: img/suzana-close.jpg
+    descricao: Retrato de Sussu Lima sorrindo, com óculos
+    larga: false
+  - foto: img/abraco.jpg
+    descricao: Sussu e Lucas abraçados, de branco
+    larga: true
+  - foto: img/deitado.jpg
+    descricao: Sussu fazendo careta de pé e Lucas deitado no chão sorrindo
+    larga: false
+  - foto: img/branco.jpg
+    descricao: Sussu gargalhando e Lucas tímido, os dois de branco
+    larga: false
+  - foto: img/duo-ombro.jpg
+    descricao: Sussu e Lucas lado a lado, rindo
+    larga: true
+contato:
+  titulo: Seu projeto merece ser bem contado.
+  texto: Conteúdo, rede social, evento, cobertura ao vivo ou treinamento da sua equipe. Chama um de nós
+    dois no WhatsApp e a gente monta o plano com você.
+  whatsapps:
+  - nome: Sussu Lima
+    numero: (75) 99284-8438
+  - nome: Lucas Rick
+    numero: (75) 99211-4954
+rodape: 2 Criativos

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel do site · 2 Criativos</title>
+<link rel="icon" type="image/png" href="../img/logo-branco.png">
+</head>
+<body>
+<style>
+body{margin:0}
+#porta{min-height:100vh;display:grid;place-items:center;background:#5D17EB;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#111014;padding:24px}
+#porta .caixa{max-width:460px;width:100%;background:#fff;border-radius:18px;padding:36px 32px;box-shadow:0 10px 40px rgba(43,26,18,.12);text-align:center}
+#porta img{width:220px;margin:0 auto 18px;display:block}
+#porta h1{font-size:20px;margin:0 0 8px}
+#porta p{font-size:14px;line-height:1.55;color:#4a4458;margin:0 0 18px}
+#porta input{width:100%;padding:13px 14px;border:1.5px solid #d9cff7;border-radius:10px;font-size:15px;box-sizing:border-box}
+#porta input:focus{outline:none;border-color:#5D17EB}
+#porta button{margin-top:14px;width:100%;padding:13px;border:0;border-radius:999px;background:#5D17EB;color:#fff;font-weight:700;font-size:15px;cursor:pointer;letter-spacing:.04em}
+#porta .erro{color:#c0122a;font-size:13px;margin-top:12px;min-height:18px}
+#porta small{display:block;margin-top:16px;font-size:12px;color:#6b6480}
+</style>
+<div id="porta" style="display:none">
+  <form class="caixa" onsubmit="return entrar(event)">
+    <img src="../img/logo-branco.png" alt="2 Criativos">
+    <h1>Painel do site</h1>
+    <p>Cole aqui a chave de acesso da 2 Criativos. Você só precisa fazer isso uma vez neste computador, depois o painel abre direto.</p>
+    <input id="chave" type="password" autocomplete="off" placeholder="Chave de acesso (começa com github_pat_)">
+    <button type="submit">Entrar no painel</button>
+    <div class="erro" id="erro"></div>
+    <small>Esqueceu a chave? Ela está guardada no e-mail da 2 Criativos.</small>
+  </form>
+</div>
+<script>
+var REPO = '2criativos/2criativos.github.io';
+window.CMS_MANUAL_INIT = true;
+function vigiaLogin() {
+  // Se o painel pedir login (chave inválida ou "Sair"), volta para a tela da chave.
+  new MutationObserver(function () {
+    var b = Array.prototype.find.call(document.querySelectorAll('button'), function (x) { return /GitHub/i.test(x.textContent); });
+    if (b) { localStorage.removeItem('decap-cms-user'); location.reload(); }
+  }).observe(document.body, { childList: true, subtree: true });
+}
+function carregaPainel() {
+  document.getElementById('porta').style.display = 'none';
+  ['https://unpkg.com/decap-cms@^3.3.3/dist/decap-cms.js','https://unpkg.com/liquidjs@10/dist/liquid.browser.min.js','https://unpkg.com/marked@12/marked.min.js']
+    .reduce(function (p, src) { return p.then(function () { return new Promise(function (ok, falha) {
+      var sc = document.createElement('script'); sc.src = src; sc.onload = ok; sc.onerror = falha; document.body.appendChild(sc);
+    }); }); }, Promise.resolve())
+    .then(function () { window.iniciaPreview(); vigiaLogin(); });
+}
+function entrar(ev) {
+  ev.preventDefault();
+  var t = document.getElementById('chave').value.trim(), erro = document.getElementById('erro');
+  if (!t) { erro.textContent = 'Cole a chave no campo acima.'; return false; }
+  erro.textContent = 'Conferindo...';
+  var h = { Authorization: 'token ' + t };
+  Promise.all([fetch('https://api.github.com/user', { headers: h }), fetch('https://api.github.com/repos/' + REPO, { headers: h })])
+    .then(function (r) {
+      if (!r[0].ok || !r[1].ok) throw 0;
+      return Promise.all([r[0].json(), r[1].json()]);
+    })
+    .then(function (d) {
+      if (!d[1].permissions || !d[1].permissions.push) throw 0;
+      localStorage.setItem('decap-cms-user', JSON.stringify({ backendName: 'github', token: t, login: d[0].login, name: d[0].name || '2 Criativos', avatar_url: d[0].avatar_url }));
+      erro.textContent = ''; carregaPainel();
+    })
+    .catch(function () { erro.textContent = 'Essa chave não funcionou. Confira se copiou ela inteira.'; });
+  return false;
+}
+var salvo = null; try { salvo = JSON.parse(localStorage.getItem('decap-cms-user')); } catch (e) {}
+if (salvo && salvo.token) carregaPainel(); else document.getElementById('porta').style.display = 'grid';
+</script>
+<script>
+window.iniciaPreview = function () {
+  // O site é o mesmo modelo (index.html) usado pelo GitHub Pages.
+  // Aqui ele é desenhado ao vivo, com os dados que estão sendo editados.
+  var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var origem = local ? '/index.html'
+    : 'https://raw.githubusercontent.com/2criativos/2criativos.github.io/main/index.html';
+  var engine = new liquidjs.Liquid();
+  engine.registerFilter('markdownify', function (v) { return v ? marked.parse(String(v)) : ''; });
+  var modelo = null, estilo = '', erro = null, avisar = [];
+
+  fetch(origem + (local ? '' : '?v=' + Date.now()))
+    .then(function (r) { return r.text(); })
+    .then(function (src) {
+      src = src.replace(/^---[\s\S]*?---\s*/, '');
+      var head = (src.match(/<head>([\s\S]*?)<\/head>/) || [, ''])[1];
+      var body = (src.match(/<body[^>]*>([\s\S]*?)<\/body>/) || [, ''])[1];
+      body = body.replace(/<script[\s\S]*?<\/script>/g, '');
+      estilo = (head.match(/<link[^>]+fonts\.googleapis[^>]*>/g) || []).join('')
+        + (head.match(/<style>[\s\S]*?<\/style>/g) || []).join('');
+      var corrige = function (t) { return t.replace(/(url\(|src="|href=")img\//g, '$1../img/'); };
+      estilo = corrige(estilo).replace('html{scroll-behavior:smooth}', '');
+      modelo = engine.parse(corrige(body));
+      avisar.forEach(function (f) { f(); });
+    })
+    .catch(function (e) { erro = e; avisar.forEach(function (f) { f(); }); });
+
+  function trocaImagens(v, getAsset) {
+    if (typeof v === 'string') {
+      if (/^\/?(img|fonts)\//.test(v)) { try { return String(getAsset(v)); } catch (e) { return v; } }
+      return v;
+    }
+    if (Array.isArray(v)) return v.map(function (x) { return trocaImagens(x, getAsset); });
+    if (v && typeof v === 'object') {
+      var o = {}; Object.keys(v).forEach(function (k) { o[k] = trocaImagens(v[k], getAsset); }); return o;
+    }
+    return v;
+  }
+
+  var Preview = createClass({
+    componentDidMount: function () {
+      var self = this; if (!modelo && !erro) avisar.push(function () { self.forceUpdate(); });
+    },
+    render: function () {
+      if (erro) return h('p', { style: { padding: '24px', fontFamily: 'sans-serif' } },
+        'Não foi possível carregar a pré-visualização agora. A edição continua funcionando normalmente.');
+      if (!modelo) return h('p', { style: { padding: '24px', fontFamily: 'sans-serif' } }, 'Carregando a pré-visualização...');
+      var dados = this.props.entry.getIn(['data']);
+      dados = dados && dados.toJS ? dados.toJS() : {};
+      dados = trocaImagens(dados, this.props.getAsset);
+      var html;
+      try { html = engine.renderSync(modelo, { site: { data: { site: dados } } }); }
+      catch (e) { html = '<p style="padding:24px">Pré-visualização indisponível para este conteúdo.</p>'; }
+      return h('div', { dangerouslySetInnerHTML: { __html: estilo + html } });
+    }
+  });
+
+  CMS.registerPreviewTemplate('site', Preview);
+  CMS.init();
+};
+</script>
+</body>
+</html>

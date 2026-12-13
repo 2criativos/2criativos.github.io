@@ -1,0 +1,447 @@
+backend:
+  name: github
+  repo: 2criativos/2criativos.github.io
+  branch: main
+  commit_messages:
+    update: 'Painel: atualização do conteúdo do site'
+    uploadMedia: 'Painel: nova imagem {{path}}'
+    deleteMedia: 'Painel: imagem removida {{path}}'
+locale: pt
+site_url: https://2criativos.github.io
+display_url: https://2criativos.github.io
+logo_url: https://2criativos.github.io/img/logo-branco.png
+media_folder: img
+public_folder: img
+collections:
+- name: conteudo
+  label: Site da 2 Criativos
+  description: Aqui você edita textos, fotos, marcas e contatos do site. À esquerda ficam os campos, à direita o site aparece
+    ao vivo, mudando enquanto você digita. Quando estiver tudo certo, clique em Publicar e depois em Publicar agora. Em 1
+    a 2 minutos a mudança aparece no site.
+  editor:
+    preview: true
+  files:
+  - name: site
+    label: Conteúdo do site
+    file: _data/site.yml
+    format: yaml
+    fields:
+    - name: topo
+      label: 1. Abertura (topo do site)
+      hint: A primeira coisa que as pessoas veem. Frases curtas e fortes.
+      widget: object
+      collapsed: false
+      fields:
+      - name: titulo
+        label: Frase principal
+        widget: string
+        hint: 'Parte em branco. Exemplo: A gente não posta'
+      - name: destaque
+        label: Final da frase em amarelo
+        widget: string
+        hint: 'Exemplo: por postar.'
+      - name: texto
+        label: Texto de apresentação
+        widget: markdown
+        minimal: true
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+        hint: Para criar um link, selecione a palavra, clique no ícone de corrente e cole o endereço.
+      - widget: image
+        choose_url: false
+        hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+          rápido.
+        name: foto
+        label: Foto do topo
+      - name: descricao_foto
+        label: Descrição da foto
+        widget: string
+        hint: Descreva a foto em poucas palavras, para quem usa leitor de tela.
+    - name: verbos
+      label: 2. Faixa amarela que corre
+      widget: object
+      fields:
+      - name: lista
+        label: Verbos
+        widget: list
+        hint: 'Cada verbo aparece como "a gente ...". Ex.: grava, edita.'
+      - name: frase
+        label: Frase abaixo da faixa
+        widget: text
+    - name: numeros
+      label: 3. Números da trajetória
+      hint: Os dois primeiros números (total de marcas e de segmentos) são contados sozinhos a partir do mural de marcas.
+        Aqui ficam os outros.
+      widget: list
+      summary: '{{fields.valor}} {{fields.legenda}}'
+      fields:
+      - name: valor
+        label: Número
+        widget: string
+      - name: legenda
+        label: Texto abaixo do número
+        widget: string
+    - name: historia
+      label: 4. Nossa história
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: paragrafos
+        label: Parágrafos
+        widget: list
+        field:
+          name: paragrafo
+          label: Parágrafo
+          widget: markdown
+          minimal: true
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+      - name: nota
+        label: Destaque amarelo
+        widget: text
+        required: false
+      - widget: image
+        choose_url: false
+        hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+          rápido.
+        name: foto
+        label: Foto ao lado do texto
+      - name: descricao_foto
+        label: Descrição da foto
+        widget: string
+      - name: linha_do_tempo
+        label: Linha do tempo
+        hint: Ao passar o mouse sobre cada marco, o texto aparece embaixo.
+        widget: list
+        summary: '{{fields.marco}} · {{fields.titulo}}'
+        fields:
+        - name: marco
+          label: Ano ou marco
+          widget: string
+        - name: titulo
+          label: Nome curto
+          widget: string
+        - name: texto
+          label: Texto que aparece
+          widget: text
+    - name: dupla
+      label: 5. Quem somos (a dupla)
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: texto
+        label: Texto abaixo do título
+        widget: text
+      - name: pessoas
+        label: Pessoas
+        widget: list
+        summary: '{{fields.nome}}'
+        fields:
+        - name: nome
+          label: Nome
+          widget: string
+        - name: instagram
+          label: Link do Instagram
+          widget: string
+          required: false
+        - widget: image
+          choose_url: false
+          hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+            rápido.
+          name: foto
+          label: Foto de rosto (quadrada)
+        - name: descricao_foto
+          label: Descrição da foto
+          widget: string
+        - name: texto
+          label: Minibiografia
+          widget: markdown
+          minimal: true
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+        - name: tags
+          label: Etiquetas
+          widget: list
+    - name: servicos
+      label: 6. Serviços
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: text
+      - name: texto
+        label: Texto abaixo do título
+        widget: text
+      - name: itens
+        label: Serviços
+        widget: list
+        summary: '{{fields.titulo}}'
+        fields:
+        - name: titulo
+          label: Nome do serviço
+          widget: string
+        - name: texto
+          label: Descrição
+          widget: text
+    - name: diferencial
+      label: 7. Nosso diferencial
+      widget: object
+      fields:
+      - name: frase
+        label: Frase em destaque (sem aspas)
+        widget: text
+      - name: paragrafos
+        label: Parágrafos
+        widget: list
+        field:
+          name: paragrafo
+          label: Parágrafo
+          widget: markdown
+          minimal: true
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+      - widget: image
+        choose_url: false
+        hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+          rápido.
+        name: foto
+        label: Foto
+      - name: descricao_foto
+        label: Descrição da foto
+        widget: string
+    - name: pod2
+      label: 8. POD2
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: texto
+        label: Texto
+        widget: markdown
+        minimal: true
+        buttons:
+        - bold
+        - italic
+        - link
+        editor_components: []
+        modes:
+        - rich_text
+      - name: destaques
+        label: Destaques (lista)
+        widget: list
+      - name: links
+        label: Botões
+        widget: list
+        summary: '{{fields.nome}}'
+        fields:
+        - name: nome
+          label: Texto do botão
+          widget: string
+        - name: url
+          label: Link
+          widget: string
+      - name: fotos
+        label: Fotos (use 4)
+        hint: A 1ª foto fica grande em cima, a 2ª fica em pé à esquerda e as outras duas ao lado dela.
+        widget: list
+        summary: '{{fields.descricao}}'
+        fields:
+        - widget: image
+          choose_url: false
+          hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+            rápido.
+          name: foto
+          label: Foto
+        - name: descricao
+          label: Descrição da foto
+          widget: string
+    - name: premios
+      label: 9. Prêmios e reconhecimentos
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: texto
+        label: Texto
+        widget: text
+      - name: itens
+        label: Prêmios
+        widget: list
+        summary: '{{fields.ano}} · {{fields.texto}}'
+        fields:
+        - name: ano
+          label: Ano
+          widget: string
+        - name: texto
+          label: Prêmio
+          widget: string
+        - widget: image
+          choose_url: false
+          hint: Opcional. Se enviar, o card vira um botão que abre o documento.
+          name: documento
+          label: Imagem do certificado ou documento
+          required: false
+        - name: botao
+          label: Texto do botão
+          widget: string
+          default: Ver certificado
+        - name: destaque_roxo
+          label: Card roxo em vez de amarelo
+          widget: boolean
+          default: false
+    - name: marcas
+      label: 10. Mural de marcas
+      hint: 'O total de marcas aparece sozinho no título e nos números, arredondado para baixo de 10 em 10. Exemplo: 102 vira
+        +100.'
+      widget: object
+      fields:
+      - name: titulo
+        label: Título depois do número
+        widget: string
+      - name: texto
+        label: Texto abaixo do título
+        widget: text
+      - name: segmentos
+        label: Segmentos
+        widget: list
+        summary: '{{fields.nome}}'
+        fields:
+        - name: nome
+          label: Nome do segmento
+          widget: string
+        - name: lista
+          label: Marcas e clientes
+          widget: list
+          hint: Clique em "Adicionar" para incluir uma marca nova.
+      - name: observacao
+        label: Faixa amarela abaixo do mural
+        widget: text
+    - name: defende
+      label: 11. O que a gente defende
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: texto
+        label: Texto
+        widget: text
+      - name: dados
+        label: Dados com fonte
+        widget: list
+        summary: '{{fields.numero}} · {{fields.tema}}'
+        fields:
+        - name: numero
+          label: Número em destaque
+          widget: string
+        - name: tema
+          label: Tema
+          widget: string
+        - name: texto
+          label: Texto
+          widget: text
+        - name: fonte
+          label: Nome da fonte
+          widget: string
+        - name: link
+          label: Link da fonte
+          widget: string
+          required: false
+      - name: social
+        label: Contrapartida social
+        widget: object
+        fields:
+        - name: numero
+          label: Destaque
+          widget: string
+        - name: titulo
+          label: Título
+          widget: string
+        - name: texto
+          label: Texto
+          widget: markdown
+          minimal: true
+          buttons:
+          - bold
+          - italic
+          - link
+          editor_components: []
+          modes:
+          - rich_text
+    - name: galeria
+      label: 12. Galeria de fotos
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: fotos
+        label: Fotos
+        widget: list
+        summary: '{{fields.descricao}}'
+        fields:
+        - widget: image
+          choose_url: false
+          hint: Para trocar, clique em "Escolha uma imagem diferente". Envie fotos de até 1 MB, em JPG, para o site carregar
+            rápido.
+          name: foto
+          label: Foto
+        - name: descricao
+          label: Descrição da foto
+          widget: string
+        - name: larga
+          label: Foto deitada (larga)
+          widget: boolean
+          default: false
+    - name: contato
+      label: 13. Contato
+      widget: object
+      fields:
+      - name: titulo
+        label: Título
+        widget: string
+      - name: texto
+        label: Texto
+        widget: text
+      - name: whatsapps
+        label: WhatsApps
+        hint: Aparecem no final do site e no botão "Falar com a gente", no topo.
+        widget: list
+        summary: '{{fields.nome}} {{fields.numero}}'
+        fields:
+        - name: nome
+          label: Nome
+          widget: string
+        - name: numero
+          label: Número com DDD
+          widget: string
+          hint: 'Exemplo: (75) 99284-8438'
+    - name: rodape
+      label: 14. Rodapé
+      widget: string
